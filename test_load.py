@@ -33,6 +33,3 @@ for genre in genres:
 df =pd.DataFrame(features)
 df.to_csv('features.csv', index = False)
 print(f'Готово! Обработано треков:{len(df)}')
-
-
-# print(f'Частота дискретизации:{sr}', f'Длина сигнала:{len(sound)}, {len(sound)/sr:.2f}')
