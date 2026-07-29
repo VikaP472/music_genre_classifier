@@ -17,7 +17,8 @@ for genre in genres:
             chroma_mean = np.mean(chroma, axis = 1)
             spectral_centroid = librosa.feature.spectral_centroid(y = sound, sr = sr)
             zero_crossing = librosa.feature.zero_crossing_rate(sound)
-            tempo, _ = librosa.beat.beat_track(y = sound, sr = sr)#in bpm
+            tempo, _ = librosa.beat.beat_track(y = sound, sr = sr)[0]
+            tempo = float(temro)
             row = {'genre': genre,
                    'tempo': tempo,
                    'spectral_centroid':np.mean(spectral_centroid),
