@@ -6,8 +6,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from tensorflow.keras import layers, models
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-data_path = "C:\\Users\\474854\\Desktop\\My projects\\My AI\\Data\\images_original"
+base_dir = Path(__file__).resolve().parent
+data_path = base_dir/"Data" / "images_original"
 genres = sorted(os.listdir(data_path))
 img_size = 128
 images = []
