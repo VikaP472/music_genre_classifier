@@ -40,6 +40,7 @@ model = models.Sequential([
     layers.MaxPooling2D((2, 2)),
 
     layers.Conv2D(128,(3, 3), activation = "relu"),
+
     layers.MaxPooling2D((2, 2)),
 
     layers.Flatten(),
@@ -47,3 +48,42 @@ model = models.Sequential([
     layers.Dropout(0.5),
     layers.Dense(10, activation = "softmax")
 ])
+
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics = ["accuracy"]
+)
+model.summary()
+
+history = model.fit(
+    X_train, y_train,
+    epochs=30,
+    batch_size=32,
+    validation_data = (X_test, y_test))
+
+
+plt.figure(figsize=(12, 4))
+plt.subplot(1, 2, 1)
+plt.plot(history.history["accuracy"], label="Train accuracy")
+plt.plot(history.history["val_accuracy"], label = "Test accuracy")
+plt.xlabel("Epoch")
+plt.ylabel("Accuracy")
+plt.legend()
+plt.title("Accuracy in epochs")
+
+plt.subplot(1, 2, 1)
+plt.plot(history.history["loss"], label="Train loss")
+plt.plot(history.history["val_loss"], label = "Test loss")
+plt.xlabel("Epoch")
+plt.ylabel("Error")
+plt.legend()
+plt.title("Error in epochs")
+
+plt.tight_layout()
+plt.savefig("cnn_training_history.png")
+plt.show()
+test_loss, test_accuracy = model.evaluate(X_test, y_test)
+print(f"Точность CNN на test:{test_accuracy:.2%}")
+
+model.save("music_genre_cnn.h5")
